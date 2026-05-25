@@ -22,6 +22,19 @@ export default function Header() {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
 
+  const navButtonClass = 'rounded-xl px-3 py-2 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950';
+
+  const scrollToLandingSection = (sectionId: string) => {
+    if (currentView !== 'landing') {
+      setView('landing');
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return;
+    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const handleCheckoutClick = () => {
     if (cart.length === 0) {
       showToast('Seu carrinho está vazio no momento.', 'info');
@@ -31,7 +44,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/85 bg-slate-950/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-slate-950/78 shadow-[0_12px_36px_rgba(0,0,0,0.24)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         
         {/* Brand Logo - Technological-Juridical Lawtech Look */}
@@ -39,7 +52,7 @@ export default function Header() {
           onClick={() => setView('landing')} 
           className="flex cursor-pointer items-center space-x-2.5 group"
         >
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 transition-transform group-hover:scale-105">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900/80 border border-amber-400/20 shadow-[0_0_24px_rgba(226,184,89,0.08)] transition-transform group-hover:scale-105">
             <Scale className="h-5 w-5 text-amber-400 group-hover:text-cyan-400 transition-colors" />
           </div>
           <div>
@@ -137,48 +150,42 @@ export default function Header() {
           ) : (
             // Public Navigation
             <>
-              <button 
-                onClick={() => setView('landing')}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+              <button
+                onClick={() => scrollToLandingSection('oab')}
+                className={navButtonClass}
               >
-                Início
+                2ª Fase OAB
               </button>
               <button 
-                onClick={() => setView('course-explorer')}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+                onClick={() => scrollToLandingSection('cursos')}
+                className={navButtonClass}
               >
-                Cursos Lawtech
+                Cursos
               </button>
-              <a 
-                href="#diferenciais" 
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
-                onClick={(e) => {
-                  if (currentView !== 'landing') {
-                    e.preventDefault();
-                    setView('landing');
-                    setTimeout(() => {
-                      document.getElementById('diferenciais')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }
-                }}
+              <button 
+                onClick={() => scrollToLandingSection('trilhas')}
+                className={navButtonClass}
               >
-                Diferenciais
-              </a>
-              <a 
-                href="#planos" 
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors"
-                onClick={(e) => {
-                  if (currentView !== 'landing') {
-                    e.preventDefault();
-                    setView('landing');
-                    setTimeout(() => {
-                      document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }
-                }}
+                Trilhas
+              </button>
+              <button
+                onClick={() => scrollToLandingSection('planos')}
+                className={navButtonClass}
               >
                 Planos
-              </a>
+              </button>
+              <button
+                onClick={() => scrollToLandingSection('comunidade')}
+                className={navButtonClass}
+              >
+                Comunidade
+              </button>
+              <button
+                onClick={() => scrollToLandingSection('faq')}
+                className={navButtonClass}
+              >
+                FAQ
+              </button>
             </>
           )}
         </nav>
@@ -243,17 +250,24 @@ export default function Header() {
           {/* User Profile / Login Social Layout Trigger */}
           {currentUser ? (
             <div className="flex items-center space-x-3 pl-3 border-l border-slate-800">
-              <div className="hidden lg:flex flex-col items-end text-right">
-                <span className="text-xs font-semibold text-white max-w-[120px] truncate">{currentUser.name}</span>
-                <span className="text-[10px] text-amber-400 tracking-wide font-mono uppercase">
-                  {currentUser.role === 'admin' ? 'Coordenador ADM' : currentUser.role === 'tutor' ? 'Tutor Pedagógico' : 'Especialista'}
-                </span>
-              </div>
-              <img 
-                src={currentUser.avatar} 
-                alt={currentUser.name} 
-                className="h-9 w-9 rounded-full object-cover border border-amber-500/30 shadow-md shadow-amber-500/10"
-              />
+              <button
+                type="button"
+                onClick={() => setView('profile-settings')}
+                className="flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-slate-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70"
+                title="Acessar configurações do perfil"
+              >
+                <div className="hidden lg:flex flex-col items-end text-right">
+                  <span className="text-xs font-semibold text-white max-w-[120px] truncate">{currentUser.name}</span>
+                  <span className="text-[10px] text-amber-400 tracking-wide font-mono uppercase">
+                    {currentUser.role === 'admin' ? 'Coordenador ADM' : currentUser.role === 'tutor' ? 'Tutor Pedagógico' : 'Especialista'}
+                  </span>
+                </div>
+                <img 
+                  src={currentUser.avatar} 
+                  alt={currentUser.name} 
+                  className="h-9 w-9 rounded-full object-cover border border-amber-500/30 shadow-md shadow-amber-500/10"
+                />
+              </button>
               <button 
                 onClick={logout}
                 className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-900/50 rounded-lg transition-colors"
@@ -266,17 +280,17 @@ export default function Header() {
             <div className="flex items-center space-x-2">
               <button 
                 onClick={() => setView('login')}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+                className="px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
-                Acessar Conta
+                Entrar
               </button>
               <button 
                 onClick={() => setView('login')}
-                className="relative group overflow-hidden px-4 py-1.5 text-xs font-semibold text-slate-950 rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 transition-all hover:shadow-[0_0_12px_rgba(245,158,11,0.3)]"
+                className="relative group overflow-hidden px-4 py-1.5 text-xs font-bold text-slate-950 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 transition-all hover:shadow-[0_0_18px_rgba(226,184,89,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/80 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
               >
                 <span className="relative z-10 flex items-center space-x-1">
                   <Sparkles className="h-3 w-3" />
-                  <span>Inscrever-se</span>
+                  <span>Começar agora</span>
                 </span>
               </button>
             </div>
@@ -313,6 +327,13 @@ export default function Header() {
                     <BookOpen className="h-4 w-4 text-amber-400" />
                     <span>Grade Curricular</span>
                   </button>
+                  <button 
+                    onClick={() => { setView('profile-settings'); setShowMobileMenu(false); }}
+                    className="flex w-full items-center space-x-2 p-2 rounded-lg text-slate-200 hover:bg-slate-900 text-sm font-medium"
+                  >
+                    <Fingerprint className="h-4 w-4 text-cyan-400" />
+                    <span>Meu Perfil</span>
+                  </button>
                 </>
               ) : (
                 <>
@@ -330,6 +351,13 @@ export default function Header() {
                     <BookOpen className="h-4 w-4 text-amber-400" />
                     <span>Explorar Cursos</span>
                   </button>
+                  <button 
+                    onClick={() => { setView('profile-settings'); setShowMobileMenu(false); }}
+                    className="flex w-full items-center space-x-2 p-2 rounded-lg text-slate-200 hover:bg-slate-900 text-sm font-medium"
+                  >
+                    <Fingerprint className="h-4 w-4 text-cyan-400" />
+                    <span>Meu Perfil</span>
+                  </button>
                 </>
               )}
               <div className="pt-2 border-t border-slate-900">
@@ -345,16 +373,40 @@ export default function Header() {
           ) : (
             <>
               <button 
-                onClick={() => { setView('landing'); setShowMobileMenu(false); }}
+                onClick={() => { scrollToLandingSection('oab'); setShowMobileMenu(false); }}
                 className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
               >
-                Início
+                2ª Fase OAB
               </button>
               <button 
-                onClick={() => { setView('course-explorer'); setShowMobileMenu(false); }}
+                onClick={() => { scrollToLandingSection('cursos'); setShowMobileMenu(false); }}
                 className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
               >
-                Cursos Lawtech
+                Cursos
+              </button>
+              <button 
+                onClick={() => { scrollToLandingSection('trilhas'); setShowMobileMenu(false); }}
+                className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
+              >
+                Trilhas
+              </button>
+              <button 
+                onClick={() => { scrollToLandingSection('planos'); setShowMobileMenu(false); }}
+                className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
+              >
+                Planos
+              </button>
+              <button 
+                onClick={() => { scrollToLandingSection('comunidade'); setShowMobileMenu(false); }}
+                className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
+              >
+                Comunidade
+              </button>
+              <button 
+                onClick={() => { scrollToLandingSection('faq'); setShowMobileMenu(false); }}
+                className="flex w-full p-2 text-slate-300 hover:text-white text-sm font-medium"
+              >
+                FAQ
               </button>
               <button 
                 onClick={() => { setView('login'); setShowMobileMenu(false); }}

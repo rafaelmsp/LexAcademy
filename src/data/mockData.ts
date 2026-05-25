@@ -66,6 +66,90 @@ export const INSTANT_USERS_LIST: User[] = [
 
 export const INITIAL_COURSES: Course[] = [
   {
+    id: 'crs-oab-2fase',
+    title: '2ª Fase OAB: Prática Jurídica Estratégica',
+    description: 'Preparação intensiva para a segunda fase da OAB com método de peça profissional, questões discursivas, gestão de tempo, simulados corrigidos e materiais de apoio para Direito Civil, Penal, Trabalho, Constitucional, Administrativo, Tributário e Empresarial.',
+    category: 'pratica-forense',
+    level: 'Intermediário',
+    instructor: {
+      name: 'Prof. Dra. Camila Noronha',
+      role: 'Advogada, professora de prática profissional e mentora OAB',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150&h=150',
+      bio: 'Especialista em preparação para a prova prático-profissional da OAB, com metodologia focada em identificação de peça, estrutura de resposta e treino por espelho de correção.'
+    },
+    duration: '60h - Peças, Questões e Simulados',
+    rating: 5.0,
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=600&h=400',
+    price: 1497,
+    discountPrice: 997,
+    enrolledStudents: 2840,
+    modules: [
+      {
+        id: 'crs-oab-2fase-mod1',
+        title: 'Módulo 1: Diagnóstico, escolha da área e método de prova',
+        lessons: [
+          {
+            id: 'crs-oab-2fase-l1',
+            title: '1.1 Como funciona a 2ª fase da OAB e como pontuar com segurança',
+            duration: '24:10',
+            videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+            description: 'Leitura estratégica do edital, divisão entre peça e questões, uso do Vade Mecum, critérios de correção e plano de estudos de reta final.',
+            resources: ['Mapa_2_Fase_OAB.pdf', 'Checklist_Edital_e_Vade_Mecum.pdf'],
+            comments: []
+          },
+          {
+            id: 'crs-oab-2fase-l2',
+            title: '1.2 Método de identificação da peça profissional',
+            duration: '31:35',
+            videoUrl: 'https://media.w3c.org/2010/05/sintel/trailer_hd.mp4',
+            description: 'Técnica de leitura do enunciado, localização de competência, rito, pedidos, fundamentos e estrutura mínima para evitar erros eliminatórios.',
+            resources: ['Fluxograma_Identificacao_de_Peca.pdf', 'Modelo_Espelho_de_Correcao.docx'],
+            comments: []
+          }
+        ]
+      },
+      {
+        id: 'crs-oab-2fase-mod2',
+        title: 'Módulo 2: Peças profissionais e questões discursivas',
+        lessons: [
+          {
+            id: 'crs-oab-2fase-l3',
+            title: '2.1 Estrutura de peça: endereçamento, fatos, fundamentos e pedidos',
+            duration: '42:20',
+            videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+            description: 'Construção de peças com organização visual, fundamentação objetiva, pedidos completos e linguagem compatível com o padrão FGV.',
+            resources: ['Template_Peca_Profissional_OAB.docx', 'Banco_de_Expressões_Juridicas.pdf'],
+            comments: []
+          },
+          {
+            id: 'crs-oab-2fase-l4',
+            title: '2.2 Questões discursivas: resposta em camadas e fundamentação legal',
+            duration: '29:45',
+            videoUrl: 'https://media.w3c.org/2010/05/sintel/trailer_hd.mp4',
+            description: 'Como responder questões em blocos curtos, com artigo, tese, conclusão e atenção ao comando da banca.',
+            resources: ['Metodo_IRAC_OAB.pdf', 'Caderno_Questoes_Discursivas.pdf'],
+            comments: []
+          }
+        ]
+      },
+      {
+        id: 'crs-oab-2fase-mod3',
+        title: 'Módulo 3: Simulados, correção e reta final',
+        lessons: [
+          {
+            id: 'crs-oab-2fase-l5',
+            title: '3.1 Simulado completo com controle de tempo',
+            duration: '55:00',
+            videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+            description: 'Treino em condições reais, distribuição de tempo, revisão final, prevenção de rasuras e organização do caderno de resposta.',
+            resources: ['Simulado_2_Fase_OAB.pdf', 'Plano_Reta_Final_21_Dias.pdf'],
+            comments: []
+          }
+        ]
+      }
+    ]
+  },
+  {
     id: 'crs-1',
     title: 'Introdução ao Direito Digital e Cibernético',
     description: 'Domine os fundamentos do Direito Digital, crimes cibernéticos, validade de provas eletrônicas e a estrutura das leis de internet no Brasil (Marco Civil e correlatas).',
@@ -80,8 +164,8 @@ export const INITIAL_COURSES: Course[] = [
     duration: '32h - Videoaulas e Leituras',
     rating: 4.9,
     image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600&h=400',
-    price: 499,
-    discountPrice: 389,
+    price: 1297,
+    discountPrice: 897,
     enrolledStudents: 1420,
     modules: [
       {
@@ -152,8 +236,8 @@ export const INITIAL_COURSES: Course[] = [
     duration: '45h - Estágio Orientado Prático',
     rating: 5.0,
     image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=600&h=400',
-    price: 890,
-    discountPrice: 650,
+    price: 2497,
+    discountPrice: 1797,
     enrolledStudents: 980,
     modules: [
       {
@@ -212,7 +296,7 @@ export const INITIAL_COURSES: Course[] = [
     duration: '40h - Prática em Laboratório Virtual',
     rating: 4.8,
     image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600&h=400',
-    price: 649,
+    price: 2197,
     enrolledStudents: 670,
     modules: [
       {
@@ -247,8 +331,8 @@ export const INITIAL_COURSES: Course[] = [
     duration: '38h - Workshop com Códigos e Prompts',
     rating: 4.9,
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600&h=400',
-    price: 520,
-    discountPrice: 420,
+    price: 1897,
+    discountPrice: 1397,
     enrolledStudents: 1100,
     modules: [
       {
@@ -462,4 +546,3 @@ export const INITIAL_TUTORS: Tutor[] = [
     lessonsCount: 0
   }
 ];
-

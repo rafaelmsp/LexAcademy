@@ -18,6 +18,7 @@ import DashboardTutor from './pages/DashboardTutor';
 import CursoExplorer from './pages/CursoExplorer';
 import CheckoutEstudante from './pages/CheckoutEstudante';
 import CheckoutSimulation from './pages/CheckoutSimulation';
+import ProfileSettings from './pages/ProfileSettings';
 import { Award, BookOpen, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
 
@@ -37,6 +38,8 @@ function AppContent() {
         return <DashboardAdmin />;
       case 'tutor-dashboard':
         return <DashboardTutor />;
+      case 'profile-settings':
+        return <ProfileSettings />;
       case 'course-explorer':
         return <CursoExplorer />;
       case 'course-player':
@@ -159,4 +162,3 @@ export default function App() {
     </EadProvider>
   );
 }
-

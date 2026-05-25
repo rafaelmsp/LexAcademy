@@ -10,6 +10,10 @@ export interface User {
   role: 'student' | 'admin' | 'tutor';
   avatar: string;
   title?: string;
+  phone?: string;
+  oabNumber?: string;
+  city?: string;
+  bio?: string;
   joinedAt: string;
   enrolledCourses: string[]; // Course IDs
   completedLessons: string[]; // Lesson IDs
@@ -204,4 +208,3 @@ export interface Tutor {
   materialsCount: number;
   lessonsCount: number;
 }
-

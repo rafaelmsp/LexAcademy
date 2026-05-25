@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { User, Course, Exam, Certificate, Lesson, Comment, PaymentSimulation, Tutor } from '../types';
-import { INITIAL_USER, INSTANT_USERS_LIST, INITIAL_COURSES, MOCK_EXAMS, INITIAL_CERTIFICATES, INITIAL_TUTORS } from '../data/mockData';
+import { INSTANT_USERS_LIST, INITIAL_COURSES, MOCK_EXAMS, INITIAL_CERTIFICATES, INITIAL_TUTORS } from '../data/mockData';
 
 interface Toast {
   id: string;
@@ -15,7 +15,7 @@ interface EadContextType {
   certificates: Certificate[];
   cart: Course[];
   tutors: Tutor[];
-  currentView: 'landing' | 'login' | 'student-dashboard' | 'admin-dashboard' | 'tutor-dashboard' | 'course-explorer' | 'course-player' | 'exam' | 'exercises' | 'checkout' | 'checkout-simulation';
+  currentView: 'landing' | 'login' | 'student-dashboard' | 'admin-dashboard' | 'tutor-dashboard' | 'profile-settings' | 'course-explorer' | 'course-player' | 'exam' | 'exercises' | 'checkout' | 'checkout-simulation';
   currentActiveCourseId: string | null;
   currentActiveLessonId: string | null;
   currentActiveExamId: string | null;
@@ -26,9 +26,10 @@ interface EadContextType {
   login: (email: string, role: 'student' | 'admin' | 'tutor') => boolean;
   logout: () => void;
   register: (name: string, email: string, role: 'student' | 'admin' | 'tutor') => void;
+  updateUserProfile: (profile: Partial<Pick<User, 'name' | 'email' | 'title' | 'avatar' | 'phone' | 'oabNumber' | 'city' | 'bio'>>) => void;
   
   // Navigation
-  setView: (view: 'landing' | 'login' | 'student-dashboard' | 'admin-dashboard' | 'tutor-dashboard' | 'course-explorer' | 'course-player' | 'exam' | 'exercises' | 'checkout' | 'checkout-simulation') => void;
+  setView: (view: 'landing' | 'login' | 'student-dashboard' | 'admin-dashboard' | 'tutor-dashboard' | 'profile-settings' | 'course-explorer' | 'course-player' | 'exam' | 'exercises' | 'checkout' | 'checkout-simulation') => void;
   setActiveCourse: (courseId: string | null) => void;
   setActiveLesson: (lessonId: string | null) => void;
   setActiveExam: (examId: string | null) => void;
@@ -65,7 +66,7 @@ interface EadContextType {
 const EadContext = createContext<EadContextType | undefined>(undefined);
 
 export function EadProvider({ children }: { children: ReactNode }) {
-  const [currentUser, setCurrentUser] = useState<User | null>(INITIAL_USER);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [courses, setCourses] = useState<Course[]>(INITIAL_COURSES);
   const [exams] = useState<Exam[]>(MOCK_EXAMS);
   const [certificates, setCertificates] = useState<Certificate[]>(INITIAL_CERTIFICATES);
@@ -152,6 +153,20 @@ export function EadProvider({ children }: { children: ReactNode }) {
     setCurrentUser(newUser);
     showToast(`Matrícula registrada! Bem-vindo(a) ao LexAcademy.`, 'success');
     setCurrentView(role === 'admin' ? 'admin-dashboard' : role === 'tutor' ? 'tutor-dashboard' : 'student-dashboard');
+  };
+
+  const updateUserProfile = (profile: Partial<Pick<User, 'name' | 'email' | 'title' | 'avatar' | 'phone' | 'oabNumber' | 'city' | 'bio'>>) => {
+    setCurrentUser((prev) => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        ...profile,
+        name: profile.name?.trim() || prev.name,
+        email: profile.email?.trim() || prev.email,
+        avatar: profile.avatar?.trim() || prev.avatar
+      };
+    });
+    showToast('Dados do perfil atualizados com sucesso.', 'success');
   };
 
   // Nav helpers
@@ -398,6 +413,7 @@ export function EadProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         register,
+        updateUserProfile,
         setView,
         setActiveCourse,
         setActiveLesson,
