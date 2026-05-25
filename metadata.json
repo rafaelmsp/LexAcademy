@@ -1,0 +1,6 @@
+{
+  "name": "LexAcademy",
+  "description": "Plataforma EAD premium lawtech para Direito Digital, Cibersegurança Jurídica, LGPD e prática forense.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
